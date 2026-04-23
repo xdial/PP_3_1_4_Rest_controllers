@@ -1,4 +1,4 @@
-package academy.kata.PP_3_1_4_Rest.service;
+package academy.kata.PP_3_1_4_Rest.service.Entity;
 
 import academy.kata.PP_3_1_4_Rest.model.Role;
 

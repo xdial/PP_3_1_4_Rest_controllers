@@ -1,4 +1,4 @@
-package academy.kata.PP_3_1_4_Rest.service;
+package academy.kata.PP_3_1_4_Rest.service.Dto;
 
 import academy.kata.PP_3_1_4_Rest.dtos.UserDtoRegistration;
 import academy.kata.PP_3_1_4_Rest.dtos.UserDto;
@@ -12,14 +12,14 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 @Service
-public class UserDtoServiceImpl implements UserDtoService {
+public class UserDtoServiceImpl implements academy.kata.PP_3_1_4_Rest.service.Dto.UserDtoService {
 
-    private final UserService userService;
-    private final MapperService mapperService;
-    private final RoleService roleService;
+    private final academy.kata.PP_3_1_4_Rest.service.Entity.UserService userService;
+    private final academy.kata.PP_3_1_4_Rest.service.MapperService mapperService;
+    private final academy.kata.PP_3_1_4_Rest.service.Entity.RoleService roleService;
 
 
-    public UserDtoServiceImpl(UserService userService, MapperService mapperService, RoleService roleService) {
+    public UserDtoServiceImpl(academy.kata.PP_3_1_4_Rest.service.Entity.UserService userService, academy.kata.PP_3_1_4_Rest.service.MapperService mapperService, academy.kata.PP_3_1_4_Rest.service.Entity.RoleService roleService) {
         this.userService = userService;
         this.mapperService = mapperService;
         this.roleService = roleService;

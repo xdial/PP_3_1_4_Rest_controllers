@@ -2,8 +2,8 @@ package academy.kata.PP_3_1_4_Rest.controller;
 
 import academy.kata.PP_3_1_4_Rest.dtos.UserDtoRegistration;
 import academy.kata.PP_3_1_4_Rest.dtos.UserDto;
-import academy.kata.PP_3_1_4_Rest.service.UserDtoRegistrationService;
-import academy.kata.PP_3_1_4_Rest.service.UserDtoService;
+import academy.kata.PP_3_1_4_Rest.service.Dto.UserDtoRegistrationService;
+import academy.kata.PP_3_1_4_Rest.service.Dto.UserDtoService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;

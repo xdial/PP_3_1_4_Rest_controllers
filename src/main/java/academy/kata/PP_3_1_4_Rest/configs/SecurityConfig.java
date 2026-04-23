@@ -10,7 +10,7 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
-import academy.kata.PP_3_1_4_Rest.service.UserService;
+import academy.kata.PP_3_1_4_Rest.service.Entity.UserService;
 
 @Configuration
 @EnableWebSecurity

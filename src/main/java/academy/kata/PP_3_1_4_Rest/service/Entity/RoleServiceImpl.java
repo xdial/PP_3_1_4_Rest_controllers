@@ -1,4 +1,4 @@
-package academy.kata.PP_3_1_4_Rest.service;
+package academy.kata.PP_3_1_4_Rest.service.Entity;
 
 import org.springframework.stereotype.Service;
 import academy.kata.PP_3_1_4_Rest.model.Role;
@@ -9,7 +9,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 @Service
-public class RoleServiceImpl implements RoleService {
+public class RoleServiceImpl implements academy.kata.PP_3_1_4_Rest.service.Entity.RoleService {
 
     private final RoleRepository roleRepository;
 

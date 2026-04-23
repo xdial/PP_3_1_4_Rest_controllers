@@ -1,4 +1,4 @@
-package academy.kata.PP_3_1_4_Rest.service;
+package academy.kata.PP_3_1_4_Rest.service.Dto;
 
 import academy.kata.PP_3_1_4_Rest.dtos.RoleDto;
 import academy.kata.PP_3_1_4_Rest.model.Role;
@@ -9,11 +9,11 @@ import java.util.List;
 import java.util.ArrayList;
 
 @Service
-public class RoleDtoServiceImpl implements RoleDtoService {
+public class RoleDtoServiceImpl implements academy.kata.PP_3_1_4_Rest.service.Dto.RoleDtoService {
 
-    private final RoleService roleService;
+    private final academy.kata.PP_3_1_4_Rest.service.Entity.RoleService roleService;
 
-    public RoleDtoServiceImpl(RoleService roleService) {
+    public RoleDtoServiceImpl(academy.kata.PP_3_1_4_Rest.service.Entity.RoleService roleService) {
         this.roleService = roleService;
     }
 

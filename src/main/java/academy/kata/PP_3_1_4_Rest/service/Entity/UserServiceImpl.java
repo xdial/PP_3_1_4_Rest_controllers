@@ -1,4 +1,4 @@
-package academy.kata.PP_3_1_4_Rest.service;
+package academy.kata.PP_3_1_4_Rest.service.Entity;
 
 import academy.kata.PP_3_1_4_Rest.model.User;
 import academy.kata.PP_3_1_4_Rest.model.Role;
@@ -17,13 +17,13 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 @Service
-public class UserServiceImpl implements UserService {
+public class UserServiceImpl implements academy.kata.PP_3_1_4_Rest.service.Entity.UserService {
 
     private UserRepository userRepository;
-    private RoleService roleService;
+    private academy.kata.PP_3_1_4_Rest.service.Entity.RoleService roleService;
     private final BCryptPasswordEncoder passwordEncoder;
 
-    public UserServiceImpl(UserRepository userRepository, RoleService roleService, @Lazy BCryptPasswordEncoder passwordEncoder) {
+    public UserServiceImpl(UserRepository userRepository, academy.kata.PP_3_1_4_Rest.service.Entity.RoleService roleService, @Lazy BCryptPasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
         this.roleService = roleService;
         this.passwordEncoder = passwordEncoder;
