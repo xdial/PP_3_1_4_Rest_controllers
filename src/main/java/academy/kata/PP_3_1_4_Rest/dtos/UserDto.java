@@ -1,5 +1,7 @@
 package academy.kata.PP_3_1_4_Rest.dtos;
 
+import java.util.Objects;
+
 public class UserDto {
 
     private Long id;
@@ -43,6 +45,18 @@ public class UserDto {
 
     public String getRoles() {
         return roles;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof UserDto userDto)) return false;
+        return age == userDto.age && Objects.equals(id, userDto.id) && Objects.equals(username, userDto.username) && Objects.equals(lastname, userDto.lastname) && Objects.equals(email, userDto.email) && Objects.equals(roles, userDto.roles);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, username, lastname, age, email, roles);
     }
 
     @Override

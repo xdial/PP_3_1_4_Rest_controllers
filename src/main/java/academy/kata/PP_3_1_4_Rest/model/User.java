@@ -18,7 +18,6 @@ import jakarta.persistence.JoinTable;
 import java.util.Collection;
 import java.util.Objects;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 @Entity
 @Table(name = "user")
@@ -149,10 +148,6 @@ public class User implements UserDetails {
 
     public void setRoles(Set<Role> roles) {
         this.roles = roles;
-    }
-
-    public String getRolesToString() {
-        return roles.stream().map(Role::getName).map(name -> name.replace("ROLE_", "")).collect(Collectors.joining(" "));
     }
 
     @Override

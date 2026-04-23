@@ -3,7 +3,8 @@ package academy.kata.PP_3_1_4_Rest.controller;
 import academy.kata.PP_3_1_4_Rest.dtos.UserDto;
 import academy.kata.PP_3_1_4_Rest.dtos.UserDtoRegistration;
 import academy.kata.PP_3_1_4_Rest.dtos.RoleDto;
-import org.springframework.beans.factory.annotation.Autowired;
+import academy.kata.PP_3_1_4_Rest.service.UserDtoService;
+import academy.kata.PP_3_1_4_Rest.service.RoleDtoService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
@@ -14,8 +15,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-import academy.kata.PP_3_1_4_Rest.service.UserService;
-import academy.kata.PP_3_1_4_Rest.service.RoleService;
 
 import java.util.List;
 
@@ -23,27 +22,25 @@ import java.util.List;
 @RequestMapping("/api/admin/users")
 public class AdminController {
 
-    private UserService userService;
-    private RoleService roleService;
+    private final UserDtoService userDtoService;
+    private final RoleDtoService roleDtoService;
 
-
-    @Autowired
-    public AdminController(UserService userService, RoleService roleService) {
-        this.userService = userService;
-        this.roleService = roleService;
+    public AdminController(UserDtoService userDtoService, RoleDtoService roleDtoService) {
+        this.userDtoService = userDtoService;
+        this.roleDtoService = roleDtoService;
     }
 
     //GET ADMIN DETAILS
     @GetMapping
     public ResponseEntity<UserDto> getUser() {
-        UserDto user = userService.userName();
+        UserDto user = userDtoService.userName();
         return ResponseEntity.ok(user);
     }
 
     //GET USER BY ID
     @GetMapping("/{id}")
-    public ResponseEntity<UserDto> getUserById(@PathVariable("id") long id) {
-        UserDto user = userService.findById(id);
+    public ResponseEntity<UserDto> getUserById(@PathVariable("id") Long id) {
+        UserDto user = userDtoService.findById(id);
         if (user == null) {
             return ResponseEntity.notFound().build();
         }
@@ -53,14 +50,14 @@ public class AdminController {
     // GET USERS
     @GetMapping("/all")
     public ResponseEntity<List<UserDto>> getUsers() {
-        List<UserDto> users = userService.findAll();
+        List<UserDto> users = userDtoService.findAll();
         return ResponseEntity.ok(users);
     }
 
     //GET ROLES
     @GetMapping("/roles")
     public ResponseEntity<List<RoleDto>> getRoles() {
-        List<RoleDto> roles = roleService.findAllDto();
+        List<RoleDto> roles = roleDtoService.findAllDto();
         return ResponseEntity.ok(roles);
     }
 
@@ -68,7 +65,7 @@ public class AdminController {
     @PostMapping
     public ResponseEntity<UserDto> createUser(@RequestBody UserDtoRegistration userDto) {
         try {
-            UserDto createdUser = userService.save(userDto);
+            UserDto createdUser = userDtoService.save(userDto);
             return ResponseEntity.status(HttpStatus.CREATED).body(createdUser);
         } catch (Exception e) {
             return ResponseEntity.badRequest().build();
@@ -78,22 +75,22 @@ public class AdminController {
     //UPDATE
     @PutMapping(value = "/{id}")
     public ResponseEntity<UserDto> updateUser(@PathVariable(name = "id") Long id, @RequestBody UserDtoRegistration userDto) {
-        UserDto updateUser = userService.update(id, userDto);
+        UserDto updateUser = userDtoService.update(id, userDto);
         if (updateUser != null) {
             return new ResponseEntity(updateUser, HttpStatus.ACCEPTED);
         }
-        UserDto user = userService.findById(id);
+        UserDto user = userDtoService.findById(id);
         return ResponseEntity.ok(user);
     }
 
     //DELETE
     @DeleteMapping("/{id}")
     public ResponseEntity<UserDto> deleteUserRest(@PathVariable(name = "id") Long id) {
-        UserDto user = userService.findById(id);
+        UserDto user = userDtoService.findById(id);
         if (user == null) {
             return ResponseEntity.notFound().build();
         }
-        userService.deleteById(id);
+        userDtoService.deleteById(id);
         return ResponseEntity.ok(user);
     }
 }

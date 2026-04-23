@@ -1,5 +1,6 @@
 package academy.kata.PP_3_1_4_Rest.dtos;
 
+import java.util.Objects;
 import java.util.List;
 
 public class UserDtoRegistration {
@@ -69,5 +70,17 @@ public class UserDtoRegistration {
 
     public void setRoles(List<Long> roles) {
         this.roles = roles;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof UserDtoRegistration that)) return false;
+        return age == that.age && Objects.equals(username, that.username) && Objects.equals(lastname, that.lastname) && Objects.equals(email, that.email) && Objects.equals(password, that.password) && Objects.equals(roles, that.roles);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(username, lastname, age, email, password, roles);
     }
 }

@@ -1,6 +1,5 @@
 package academy.kata.PP_3_1_4_Rest.service;
 
-import academy.kata.PP_3_1_4_Rest.dtos.RoleDto;
 import academy.kata.PP_3_1_4_Rest.model.Role;
 
 import java.util.List;
@@ -13,8 +12,6 @@ public interface RoleService {
     public Role findByName(String name);
 
     public List<Role> findAll();
-
-    public List<RoleDto> findAllDto();
 
     public Set<Role> getRoles(List<Long> roleIds);
 }

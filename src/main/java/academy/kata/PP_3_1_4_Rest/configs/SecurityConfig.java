@@ -1,7 +1,5 @@
 package academy.kata.PP_3_1_4_Rest.configs;
 
-import org.springframework.beans.factory.annotation.Autowired;
-
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -18,11 +16,9 @@ import academy.kata.PP_3_1_4_Rest.service.UserService;
 @EnableWebSecurity
 public class SecurityConfig {
 
-    private UserService userService;
-
+    private final UserService userService;
     private final SuccessUserHandler successUserHandler;
 
-    @Autowired
     public SecurityConfig(UserService userService, SuccessUserHandler successUserHandler) {
         this.userService = userService;
         this.successUserHandler = successUserHandler;

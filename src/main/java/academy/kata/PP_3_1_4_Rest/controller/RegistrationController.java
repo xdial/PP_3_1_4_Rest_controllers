@@ -2,30 +2,31 @@ package academy.kata.PP_3_1_4_Rest.controller;
 
 import academy.kata.PP_3_1_4_Rest.dtos.UserDtoRegistration;
 import academy.kata.PP_3_1_4_Rest.dtos.UserDto;
-import org.springframework.beans.factory.annotation.Autowired;
+import academy.kata.PP_3_1_4_Rest.service.UserDtoRegistrationService;
+import academy.kata.PP_3_1_4_Rest.service.UserDtoService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.PostMapping;
-import academy.kata.PP_3_1_4_Rest.service.UserService;
 
 @RestController
 @RequestMapping("/api/registration")
 public class RegistrationController {
 
-    private UserService userService;
+    private final UserDtoRegistrationService userDtoRegistrationService;
+    private final UserDtoService userDtoService;
 
-    @Autowired
-    public RegistrationController(UserService userService) {
-        this.userService = userService;
+    public RegistrationController(UserDtoService userDtoService, UserDtoRegistrationService userDtoRegistrationService) {
+        this.userDtoRegistrationService = userDtoRegistrationService;
+        this.userDtoService = userDtoService;
     }
 
     //REGISTRATION NEW USER REST
     @PostMapping
     public ResponseEntity<UserDto> registerUser(@RequestBody UserDtoRegistration userDtoRegistration) {
-        userService.regUser(userDtoRegistration);
-        UserDto userDto = userService.findByEmail(userDtoRegistration.getEmail());
+        userDtoRegistrationService.regUser(userDtoRegistration);
+        UserDto userDto = userDtoService.findByEmail(userDtoRegistration.getEmail());
         return ResponseEntity.ok(userDto);
     }
 }

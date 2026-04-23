@@ -15,7 +15,7 @@ import java.util.Set;
 @Component
 public class SuccessUserHandler implements AuthenticationSuccessHandler {
 
-    private UserRepository userRepository;
+    private final UserRepository userRepository;
 
     public SuccessUserHandler(UserRepository userRepository) {
         this.userRepository = userRepository;
